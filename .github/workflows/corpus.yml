@@ -1,0 +1,20 @@
+name: corpus
+on:
+  workflow_dispatch:
+    inputs:
+      jobs: {description: 'JSON list of "batch:mode"', required: true}
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {job: '${{ fromJSON(inputs.jobs) }}'}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          B=${MJ%%:*}; M=${MJ##*:}
+          curl -sfL -A 'personals-solver-research/0.1 (academic research; bulk data)' https://chroniclingamerica.loc.gov/data/ocr/$B.tar.bz2 | python3 src/extract_corpus.py $M out_${B}_${M}.txt 60000000 1500 || true
+          gzip out_*.txt; ls -la
+        env: {MJ: '${{ matrix.job }}'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'corpus-${{ strategy.job-index }}', path: 'out_*.gz'}

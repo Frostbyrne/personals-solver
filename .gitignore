@@ -1,0 +1,4 @@
+__pycache__/
+bin_*
+data/corpus/
+*.f32
