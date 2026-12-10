@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or benchmark, please cite it as below."
 title: "personals-solver: a benchmarked solver for short, OCR-damaged classical ciphertexts (Victorian newspaper personals)"
-version: 0.1.0
+version: 1.0.0
 date-released: 2026-12-10
 authors:
   - alias: Frostbyrne

@@ -24,3 +24,30 @@
 5. **C4. Context.** The reading makes sense for the ad, its date and its column.
 
 All four must pass before anything is claimed.
+
+## Outcome of the re-screen (2026-12-10) and amendment R1
+
+**Funnel**
+
+| Stage | Count |
+|---|---|
+| Candidates screened (Herald 1844–75: 14,807; Herald 1876–79: 8,204; Papers Past 1860–81: 45,020) | 68,031 |
+| Dictionary rate ≥ 0.6 | 10,893 |
+| Of those, identity readings (Vigenère p1, key A), i.e. plain OCR text | 10,231 |
+| Survivors | 610 |
+| Real-text re-solve failed | 141 |
+| Failed C1 and C2 | 419 |
+| Passed C1 only | 46 |
+| Passed **C1 and C2** | **4** |
+
+**The four C1+C2 passes are all false positives:**
+- Three are OCR-garbled English (Papers Past 1875-04-02, 1875-07-30, 1879-02-07). The solver found **near-identity** keys that undo systematic OCR confusions such as b→r and o→e.
+- One (1872-05-18) is a repetitive table of 2-letter tokens ("do … do …").
+
+All four are rejected on C4 (context). **Verified new decryptions: 0.**
+
+**Amendment R1** (conservative; adopted after these false positives and disclosed). A reading is now rejected as near-identity when either:
+- in a mono key, ≥ 50% of the occurring cipher letters map to themselves, or
+- in a Vigenère key, ≥ 50% of the key letters are A.
+
+On the test benchmark, R1 flags 0 of 345 true mono keys. It removes the three OCR false positives.

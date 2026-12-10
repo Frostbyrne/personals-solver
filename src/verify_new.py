@@ -27,7 +27,8 @@ for f in sys.argv[1:]:
         if len(x)<7: continue
         r=dict(family=x[1],score=float(x[2]),sel=float(x[3]),rate=float(x[4]),pt=x[5],key=x[6])
         if r['rate']>=0.6 and not identity(pool[x[0]],r): surv.append((x[0],r))
-print('survivors',len(surv),file=sys.stderr)
+SH,NS=(int(x) for x in os.environ.get('SHARD','0/1').split('/')); surv=surv[SH::NS]
+print('survivors (this shard)',len(surv),file=sys.stderr)
 for cid,r0 in surv:
     t=pool[cid]; real=batch([('real',t)],1.0).get('real',r0); n=nlet(t)
     rec=dict(id=cid,text=t,family=real['family'],key=real['key'],plaintext=real['pt'],rate=real['rate'],score_pl=round(real['score']/n,4))

@@ -54,7 +54,22 @@ printf 'id1\tHPU OPUFT TPSSZ ZPV XFSF TP JMM\n' | ./bin_wordsa_batch data/quad_p
 ```
 The output columns are: id, family + period, score, penalised score, dictionary-word rate, plaintext, key.
 
-Rebuild the language model with `src/build_lm.py`, using the corpus from `.github/workflows/corpus.yml`. Rebuild the benchmark with `src/bench.py`.
+The quadgram file `quad_period.f32` is attached to the v1.0.0 release. Rebuild the language model with `src/build_lm.py`, using the corpus from `.github/workflows/corpus.yml`. Rebuild the benchmark with `src/bench.py`.
 
-## Re-screen of real candidate pools
-In progress: 68,031 candidates from the Herald (1844–1879) and Papers Past (1860–1881). The protocol is frozen in `FROZEN.md`.
+## Re-screen of real candidate pools (protocol frozen in `FROZEN.md` before inspection)
+
+The pool held 68,031 candidate ads of 40–200 letters: *New York Herald* 1844–1879 (23,011) and Papers Past (NZ) 1860–1881 (45,020).
+
+| Stage | Count |
+|---|---|
+| Survivors after the screen (dictionary rate ≥ 0.6, not an identity reading) | 610 |
+| Passed both control criteria (30 shuffled controls) | 4 |
+| **Verified new decryptions** | **0** |
+
+All four control-passing items were false positives:
+- three were OCR-garbled English "solved" by near-identity keys;
+- one was a repetitive table.
+
+They led to a disclosed conservative rule (R1). R1 rejects 0 of 345 true keys.
+
+**Interpretation.** The solver's benchmark recall is about 93% on simulated ads, but candidate generation upstream still limits recall on real pages (see agony-ciphers). Enciphered personals were rare in these pools; within the pools, we found no undiscovered substitution or Vigenère personal.
