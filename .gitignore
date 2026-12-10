@@ -2,3 +2,6 @@ __pycache__/
 bin_*
 data/corpus/
 *.f32
+data/pool.tsv
+results/screen_*.tsv
+data/pool_*.tsv
