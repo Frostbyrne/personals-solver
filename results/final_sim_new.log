@@ -1,0 +1,1 @@
+{"which": "new", "split": "test", "N": 120, "lam": 2.0, "pen": 3.0, "summary": {"ALL": "110/120", "atbash": "24/24", "beau": "16/18", "caesar": "29/29", "mono": "26/26", "noise0.0": "42/42", "noise0.03": "39/41", "noise0.06": "29/37", "vig": "15/23"}}
