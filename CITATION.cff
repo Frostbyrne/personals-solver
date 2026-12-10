@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark, please cite it as below."
+title: "personals-solver: a benchmarked solver for short, OCR-damaged classical ciphertexts (Victorian newspaper personals)"
+version: 0.1.0
+date-released: 2026-12-10
+authors:
+  - alias: Frostbyrne
+    website: "https://github.com/Frostbyrne"
+repository-code: "https://github.com/Frostbyrne/personals-solver"
+license: MIT
+keywords: [cryptanalysis, classical ciphers, OCR, historical newspapers, agony column, simulated annealing, parallel tempering]
+abstract: >-
+  A solver for 40–200-letter word-divided substitution and periodic ciphertexts with OCR damage. It uses a period
+  newspaper language model (New York Herald OCR), word-level scoring tolerant of one OCR substitution, and parallel
+  tempering. The repository includes a benchmark with a frozen dev/test split built from held-out Herald personal ads,
+  and an OCR-noise model. Developed with AI assistance (Claude); see README.
